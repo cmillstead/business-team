@@ -23,9 +23,11 @@ After the user approves an approach (Phase 1 exit gate), gather market context b
 1. **Check for existing research:** Glob for `docs/research*`, `docs/competitive*`, `docs/market*` in the project. Read any found.
 
 2. **Live research** (skip if the user provides comprehensive research docs):
-   - Use the WebSearch tool for: competitor positioning, pricing, recent product launches, market sizing relevant to the user's objective
+   - Use the **WebSearch** tool for broad queries: competitor positioning, pricing, recent product launches, market sizing relevant to the user's objective
+   - Use the **Firecrawl** skill (`firecrawl scrape URL --only-main-content`) to deep-scrape specific pages found via WebSearch: competitor pricing pages, landing pages, feature comparison matrices, and about/investor pages. Firecrawl produces cleaner markdown than WebFetch for JS-heavy pages.
    - Search for 3-5 competitors by name if known, or by category if not
    - Focus on: what competitors charge, how they position, what channels they use, recent moves
+   - **Workflow:** WebSearch first (broad discovery) → pick 3-5 most relevant URLs → Firecrawl scrape those pages → extract key data points
 
 3. **Compile research brief** -- summarize findings in 10-15 bullet points: key competitors, pricing benchmarks, positioning gaps, channel insights, market trends. Pass this to the Team Leader alongside the approved approach.
 

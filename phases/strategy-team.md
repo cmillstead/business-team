@@ -12,20 +12,37 @@ Check if `docs/team-memory.md` exists using the Read tool:
 
 **Episode retrieval:**
 
-Use QMD `vector_search` tool (NOT `search` -- vector search matches by meaning, not keywords) to find relevant past episodes:
+Use QMD `vector_search` tool (NOT `search` -- vector search matches by meaning, not keywords) to find relevant context from three collections:
 
 ```
+# Search conversations for prior session context
 vector_search({
   query: "<1-2 sentence description of what this business task is trying to accomplish and what domains it touches>",
   collection: "conversations",
   limit: 3,
   minScore: 0.4
 })
+
+# Search goals for relevant business objectives and strategic direction
+vector_search({
+  query: "<same query>",
+  collection: "goals",
+  limit: 2,
+  minScore: 0.5
+})
+
+# Search patterns for applicable frameworks and approaches
+vector_search({
+  query: "<same query>",
+  collection: "patterns",
+  limit: 2,
+  minScore: 0.5
+})
 ```
 
-If episodes are found:
-- Read the top 1-2 results using the Read tool (skip if minScore threshold filters them all out)
-- Extract the "Patterns Discovered" and "What Would Help Next Time" sections
+If episodes, goals, or patterns are found:
+- Read the top 1-2 results from each collection using the Read tool (skip if minScore threshold filters them all out)
+- Extract the "Patterns Discovered" and "What Would Help Next Time" sections from episodes; extract objectives and status from goals; extract applicable frameworks from patterns
 - Pass these to the Team Leader as an "## Episode Context" section:
 
 ```markdown
@@ -124,6 +141,40 @@ If a worker returns fewer than 3 recommendations for a task with 2+ objectives, 
 | Media Buyer | Paid advertising, tracking, attribution, budget allocation, ROAS | No paid media in scope |
 | Copywriter / Content Strategist | Tone of voice, messaging hierarchy, headlines, CTAs, brand consistency, persuasion | No user-facing copy in deliverables |
 | Financial Analyst | Unit economics, CAC/LTV modeling, scenario analysis, break-even, ROI forecasting, pricing | No financial decisions or budget modeling needed |
+
+---
+
+## Worker Tool Access
+
+Certain workers have access to tools beyond the default Agent tool. The Team Leader MUST include the relevant tool instructions in each worker's prompt.
+
+| Role | Tool | Purpose | Instruction to include in worker prompt |
+|------|------|---------|----------------------------------------|
+| Strategist | Firecrawl | Deep-scrape competitor pages for positioning, pricing, feature data | Use the Firecrawl skill: `firecrawl scrape URL --only-main-content` for pages found during research. Use `firecrawl search "query" --limit 10` for additional discovery. |
+| Growth Marketer | Firecrawl | Scrape competitor content, landing pages, SEO analysis | Same as Strategist. |
+| Growth Marketer | Browse tool | Screenshot competitor landing pages, ad creative, onboarding flows | Use the Browse tool to navigate to competitor URLs and take screenshots for visual competitive analysis. |
+| Media Buyer | Firecrawl | Scrape competitor ad landing pages, offer pages | Use the Firecrawl skill: `firecrawl scrape URL --only-main-content` for ad destination pages. |
+| Media Buyer | Browse tool | Screenshot competitor ad creative and landing pages | Use the Browse tool to screenshot competitor ad destinations and creative examples. |
+| Copywriter | Browse tool | Screenshot competitor messaging and layout for tone/structure analysis | Use the Browse tool to capture visual examples of competitor messaging and layout patterns. |
+| Financial Analyst | Bash tool | Run Python scripts for financial modeling, unit economics, scenario analysis | Use the Bash tool to run `python3` scripts for all computations. Every number in financial deliverables MUST come from a computed result, not an estimate. Show computation methodology. |
+
+**When spawning workers with tool access:** Include the tool instruction directly in the worker's prompt. Example for Financial Analyst:
+
+> You have access to the Bash tool. Use `python3` for all financial calculations — unit economics, CAC/LTV modeling, scenario analysis, break-even calculations. Every number in your deliverable MUST come from a computed result, not an estimate. Show your computation approach.
+
+---
+
+## Worker Reference Documents
+
+For certain roles, the Team Leader MUST read and pass reference documents into the worker's prompt.
+
+| Role | Reference | When to pass | File |
+|------|-----------|-------------|------|
+| Copywriter | Copywriting Frameworks | Always when copy deliverables are in scope | Read `~/.claude/skills/business-team/prompts/copywriting-frameworks.md` using the Read tool |
+| Growth Marketer | Platform Specs | When social media content is in scope | Read `~/.claude/skills/business-team/prompts/platform-specs.md` using the Read tool |
+| Copywriter | Platform Specs | When social media copy is in scope | Same file as above |
+
+**How to pass:** Read the file using the Read tool, then include the full contents in the worker's prompt under a `## Reference: <title>` heading. The worker uses it as a constraint — do NOT repeat it in the output.
 
 ---
 

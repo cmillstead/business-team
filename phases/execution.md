@@ -18,6 +18,10 @@ For each task in the plan:
 
    **Variant generation:** For marketing deliverables that support A/B testing (subject lines, ad copy, headlines, CTAs, social posts), instruct the execution agent to produce 2-3 variants with a recommendation on which to test first and why. Single-variant deliverables (strategy docs, plans, budgets, research briefs) do not need variants.
 
+   **Financial deliverables:** When dispatching execution agents for Financial Analyst tasks (unit economics, scenario models, ROI forecasts, pricing analyses), grant the agent Bash tool access and instruct it to compute all numbers using `python3`. Deliverables MUST contain computed tables with real calculations, not placeholder estimates. The agent shows its computation methodology.
+
+   **Reference documents:** When dispatching Copywriter execution agents, read `~/.claude/skills/business-team/prompts/copywriting-frameworks.md` using the Read tool and include it in the agent's prompt under `## Reference: Copywriting Frameworks`. When dispatching Growth Marketer or Copywriter agents for social media content, read `~/.claude/skills/business-team/prompts/platform-specs.md` using the Read tool and include it under `## Reference: Platform Specs`.
+
 2. **Agent reports status:** DONE, DONE_WITH_CONCERNS, NEEDS_CONTEXT, or BLOCKED.
    - DONE: proceed to review
    - DONE_WITH_CONCERNS: read concerns, decide whether to address before review or note for review
