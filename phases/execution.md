@@ -30,9 +30,9 @@ For each task in the plan:
 
 3. **Two-stage review** -- dispatch 2 read-only review agents in parallel (model: sonnet) after each deliverable:
 
-   a. **Brief Compliance Reviewer** -- does the deliverable match the strategic brief's objectives, audience, tone, and metrics? Pass the reviewer: the deliverable + the strategic brief. The reviewer checks alignment and flags deviations.
+   a. **Brief Compliance Reviewer** -- read `~/.claude/agents/bt-brief-reviewer.md`. Does the deliverable match the strategic brief's objectives, audience, tone, and metrics? Pass the reviewer: the deliverable + the strategic brief. The reviewer checks alignment and flags deviations.
 
-   b. **Evidence & Quality Reviewer** -- are claims backed by data? Is the quality professional? Would you send this to a client? The reviewer checks for unsupported assertions, formatting issues, logical gaps, and overall polish.
+   b. **Evidence & Quality Reviewer** -- read `~/.claude/agents/bt-evidence-reviewer.md`. Are claims backed by data? Is the quality professional? Would you send this to a client? The reviewer checks for unsupported assertions, formatting issues, logical gaps, and overall polish.
 
 4. **Triage review findings:**
    - Critical/High severity: fix immediately (re-dispatch execution agent with specific fix instructions)

@@ -81,14 +81,15 @@ All retrieved context (team memory, episode context, golden principles) is passe
 The Team Leader then:
 1. Decides which specialist workers to spawn (2-7). Always explains the choice.
 2. Maps skills to workers (see skill advisory block format below).
-3. Creates tasks for each specialist via `TaskCreate` on the shared task list.
+3. For each specialist, read the agent file at `~/.claude/agents/bt-<role>.md`. Use the frontmatter for model and tool config. Use the body as the prompt template, filling all `[INSERT ...]` placeholders with task-specific context.
+4. Creates tasks for each specialist via `TaskCreate` on the shared task list.
    - Each teammate gets: full context, sibling task IDs, explicit out-of-scope statement, skill advisory block.
-4. Spawns each specialist as a teammate via the Task tool with `team_name`.
-5. Monitors `TaskList` for completion. Checks inbox for messages.
-6. Quality check -- if a worker's output is off-scope, thin, or low quality: respawn with a tighter prompt. Don't patch bad output -- scrap and rerun.
-7. Cross-review pass -- broadcasts to all teammates to read sibling outputs and flag cross-domain concerns. Workers message each other directly.
-8. Synthesizes findings into a strategic brief.
-9. Shuts down all teammates, runs cleanup, returns strategic brief.
+5. Spawns each specialist as a teammate via the Task tool with `team_name`.
+6. Monitors `TaskList` for completion. Checks inbox for messages.
+7. Quality check -- if a worker's output is off-scope, thin, or low quality: respawn with a tighter prompt. Don't patch bad output -- scrap and rerun.
+8. Cross-review pass -- broadcasts to all teammates to read sibling outputs and flag cross-domain concerns. Workers message each other directly.
+9. Synthesizes findings into a strategic brief.
+10. Shuts down all teammates, runs cleanup, returns strategic brief.
 
 **If AGENT_TEAMS_AVAILABLE = false:**
 
@@ -101,11 +102,12 @@ The Team Leader then:
    b. Identify which categories are relevant to the current task (match task description against category descriptions and skill use-cases)
    c. For each worker, filter to skills whose category lists that worker's role
    d. Build an advisory skill block for each worker's prompt (see format below)
-3. Creates workers simultaneously via the Agent tool. Pass each worker: full context + all sibling task IDs + an explicit **out-of-scope statement** (what this worker should NOT address) + their **skill advisory block**.
-4. Waits for all workers.
-5. **Quality check** -- before synthesizing, evaluate each worker's output. If a worker's output is off-scope, thin, or clearly low quality: respawn it with a more constrained prompt. Don't patch bad output -- scrap and rerun.
-6. Cross-review pass -- creates follow-up tasks where workers read sibling outputs via `TaskOutput(sibling_id)` and flag cross-domain concerns.
-7. Synthesizes into a strategic brief. Returns it.
+3. For each specialist, read the agent file at `~/.claude/agents/bt-<role>.md`. Use the frontmatter for model and tool config. Use the body as the prompt template, filling all `[INSERT ...]` placeholders with task-specific context.
+4. Creates workers simultaneously via the Agent tool. Pass each worker: full context + all sibling task IDs + an explicit **out-of-scope statement** (what this worker should NOT address) + their **skill advisory block**.
+5. Waits for all workers.
+6. **Quality check** -- before synthesizing, evaluate each worker's output. If a worker's output is off-scope, thin, or clearly low quality: respawn it with a more constrained prompt. Don't patch bad output -- scrap and rerun.
+7. Cross-review pass -- creates follow-up tasks where workers read sibling outputs via `TaskOutput(sibling_id)` and flag cross-domain concerns.
+8. Synthesizes into a strategic brief. Returns it.
 
 ---
 
@@ -132,6 +134,8 @@ If a worker returns fewer than 3 recommendations for a task with 2+ objectives, 
 
 ## Specialist Roles
 
+Agent definitions: `~/.claude/agents/bt-*.md` — read the agent file for the full prompt template. The orchestrator fills `[INSERT ...]` placeholders at dispatch time.
+
 | Role | Focus | Skip when |
 |------|-------|-----------|
 | Strategist | Market positioning, competitive analysis, business model, pricing | Pure execution tasks with strategy already defined |
@@ -141,6 +145,7 @@ If a worker returns fewer than 3 recommendations for a task with 2+ objectives, 
 | Media Buyer | Paid advertising, tracking, attribution, budget allocation, ROAS | No paid media in scope |
 | Copywriter / Content Strategist | Tone of voice, messaging hierarchy, headlines, CTAs, brand consistency, persuasion | No user-facing copy in deliverables |
 | Financial Analyst | Unit economics, CAC/LTV modeling, scenario analysis, break-even, ROI forecasting, pricing | No financial decisions or budget modeling needed |
+| Life & Career Coach | Goal alignment, career transitions, decision frameworks, accountability, founder coaching | No personal development, career decisions, or life design component |
 
 ---
 
@@ -187,6 +192,9 @@ For certain roles, the Team Leader MUST read and pass reference documents into t
 - Go-to-market strategy: Strategist + Growth Marketer + Product Analyst + Copywriter
 - Pricing / business model: Strategist + Financial Analyst + Product Analyst
 - Investment case / budget planning: Financial Analyst + Strategist + Project Coordinator
+- Career transition / pivot: Life & Career Coach + Strategist + Financial Analyst
+- Founder burnout / life design: Life & Career Coach + Product Analyst + Project Coordinator
+- Personal branding: Life & Career Coach + Growth Marketer + Copywriter
 - Content strategy: Growth Marketer + Copywriter + Product Analyst
 
 ---
