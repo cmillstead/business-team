@@ -41,7 +41,7 @@ Save plan to: `docs/plans/YYYY-MM-DD-<initiative>.md`
 
 ## Plan Review
 
-After the planning worker returns, dispatch a read-only review agent via the Agent tool (model: sonnet):
+After the planning worker returns, dispatch a read-only review agent -- read `~/.claude/agents/bt-plan-reviewer.md` -- via the Agent tool (model: sonnet):
 
 > You are reviewing a business execution plan for **<initiative>**.
 >

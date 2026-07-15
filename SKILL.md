@@ -218,3 +218,19 @@ business-team reads `~/.claude/skills/skill-taxonomy.yml` to map skills to worke
 | Planning | `phases/planning.md` |
 | Execution | `phases/execution.md` |
 | Completion | `phases/completion.md` |
+
+**Agent definitions** (worker prompt templates with native frontmatter):
+
+| Agent | File | Purpose |
+|-------|------|---------|
+| Strategist | `~/.claude/agents/bt-strategist.md` | Market positioning, competitive analysis |
+| Growth Marketer | `~/.claude/agents/bt-growth-marketer.md` | Acquisition channels, content strategy |
+| Product Analyst | `~/.claude/agents/bt-product-analyst.md` | User needs, feature prioritization |
+| Project Coordinator | `~/.claude/agents/bt-project-coordinator.md` | Timeline, resources, milestones |
+| Media Buyer | `~/.claude/agents/bt-media-buyer.md` | Paid advertising, tracking, ROAS |
+| Copywriter | `~/.claude/agents/bt-copywriter.md` | Messaging, headlines, CTAs |
+| Financial Analyst | `~/.claude/agents/bt-financial-analyst.md` | Unit economics, modeling, forecasting |
+| Brief Reviewer | `~/.claude/agents/bt-brief-reviewer.md` | Brief compliance review |
+| Evidence Reviewer | `~/.claude/agents/bt-evidence-reviewer.md` | Evidence & quality review |
+| Life & Career Coach | `~/.claude/agents/bt-life-career-coach.md` | Goal alignment, career transitions, coaching |
+| Plan Reviewer | `~/.claude/agents/bt-plan-reviewer.md` | Plan review |
